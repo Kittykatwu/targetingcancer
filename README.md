@@ -73,6 +73,6 @@ Both pages are labeled as coaching and education material, not medical advice.
 
 ## Credits and licenses
 
-- Fonts: [Inter](https://github.com/rsms/inter) and [Fraunces](https://github.com/undercasetype/Fraunces). Both are self-hosted, so the site loads in mainland China, and both are licensed under the SIL Open Font License 1.1.
+- Font: [Inter](https://github.com/rsms/inter), self-hosted so the site loads in mainland China, licensed under the SIL Open Font License 1.1.
 - Press logos are the trademarks of their owners. They are used only to identify coverage.
 - Founder photo: USA Archery. Session photos are from the 2026 Stanford pilot, used with participant consent.
