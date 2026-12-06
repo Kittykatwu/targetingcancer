@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    .ink { stroke: #14213d; } .rose { stroke: #c2255c; } .fill { fill: #c2255c; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #f1edf0; } .rose { stroke: #ff7aa2; } .fill { fill: #ff7aa2; } }
+  </style>
+  <circle class="ink" cx="18" cy="22" r="15" fill="none" stroke-width="2.6"/>
+  <circle class="rose" cx="18" cy="22" r="9" fill="none" stroke-width="2.6"/>
+  <circle class="fill" cx="18" cy="22" r="3.6"/>
+  <path class="ink" d="M20 20 36.5 3.5" stroke-width="2.6" stroke-linecap="round"/>
+  <path class="ink" d="M30 10V5.5M30 10h4.5M33 7V2.5M33 7h4.5" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>
