@@ -53,9 +53,9 @@ Check the Web3Forms free-plan monthly limit in the dashboard.
 
 ## Switching targetingcancer.org to GitHub Pages
 
-The domain is registered with Netregistry/Webcentral, and its DNS is on `ns*.hosting.butterfly.com.au`. Whoever controls that account needs to:
+The domain is registered with Webcentral (formerly Netregistry) and is paid through 21 August 2027. Its nameservers are set to `ns*.hosting.butterfly.com.au`, but as of December 2026 those servers no longer answer for the domain, which is why it shows nothing. Whoever controls the Webcentral account needs to:
 
-1. Replace the apex (`@`) records with these four **A** records:
+1. Switch the domain to Webcentral's own DNS (or another DNS host), then create these four **A** records for the apex (`@`):
    - `185.199.108.153`
    - `185.199.109.153`
    - `185.199.110.153`
