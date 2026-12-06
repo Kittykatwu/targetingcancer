@@ -418,6 +418,22 @@ fieldset[disabled] { opacity: .6; }
 .factor-list b { display: block; margin-bottom: 0.1rem; }
 .factor-list span { color: var(--muted); font-size: 0.95rem; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+/* Gail model calculator */
+.gail-section + .gail-section, .gail-section + .callout + .gail-section { margin-top: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--faint); }
+.gail-section + .callout { margin-top: 0.5rem; }
+.q select { max-width: 14rem; }
+.gail-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0.5rem; }
+.gail-tile { background: var(--surface-2); border-radius: var(--radius); padding: 1.2rem 1.25rem; }
+.gail-tile p { margin: 0; }
+.gail-label { font-weight: 600; margin-bottom: 0.25rem !important; }
+.gail-value { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 0.35rem !important; }
+.gail-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem !important; }
+.gail-avg { border-top: 1px solid var(--faint); padding-top: 0.7rem; font-size: 0.95rem; }
+.gail-answers { list-style: none; padding: 0; margin: 0; }
+.gail-answers li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--faint); margin: 0; font-size: 0.95rem; }
+.gail-answers span { color: var(--muted); }
+.gail-answers b { text-align: right; flex: none; max-width: 45%; }
+@media (max-width: 560px) { .gail-tiles { grid-template-columns: 1fr; } }
 
 /* References */
 .refs { font-size: 0.9rem; color: var(--muted); }
@@ -471,3 +487,4 @@ th { font-weight: 600; background: var(--surface-2); }
   .refs a::after, .print-url::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
   .photo { display: none; }
 }
+.step-title[tabindex="-1"]:focus { outline: none; }

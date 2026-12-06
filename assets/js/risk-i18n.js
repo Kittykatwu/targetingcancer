@@ -138,7 +138,7 @@
         local: ""
       },
       symptoms: "See a doctor promptly — whatever your result — if you notice a new lump or thickening in your breast or underarm; a change in the size or shape of a breast; dimpling, puckering, redness or scaliness of the skin; a nipple turning inward, or nipple discharge (especially if bloody); or pain in one spot that doesn't go away.",
-      number: { text: "The U.S. National Cancer Institute's Breast Cancer Risk Assessment Tool, based on the Gail model, estimates 5-year and lifetime risk. It isn't designed for people with a BRCA gene change, a past breast cancer, DCIS or LCIS, or chest radiation at a young age.", link: "Open NCI's risk tool", href: "https://bcrisktool.cancer.gov/" },
+      number: { text: "Our risk calculator uses the Gail model, the method behind the U.S. National Cancer Institute's Breast Cancer Risk Assessment Tool, to estimate 5-year and lifetime risk. It isn't designed for people with a BRCA gene change, a past breast cancer, DCIS or LCIS, or chest radiation at a young age.", link: "Open the risk calculator", href: "../risk-calculator/" },
       about: "This checklist is for education only. It is not a diagnosis and does not replace advice from a doctor. It adapts widely used risk factors and referral criteria from the NCI, American Cancer Society, USPSTF and NCCN. Your answers stay on this device — nothing is saved or sent."
     },
 
@@ -273,7 +273,7 @@
         local: "中国的乳腺癌筛查建议与美国不完全相同（例如开始年龄和检查方式，许多医院会结合乳腺超声检查）。请咨询当地医院的乳腺外科或乳腺专科医生，制定适合您的筛查计划。"
       },
       symptoms: "无论自测结果如何，如出现以下情况请尽快就医：乳房或腋下出现新的肿块或增厚；乳房大小或形状改变；皮肤凹陷、皱缩、发红或脱屑；乳头内陷或乳头溢液（尤其是血性溢液）；某一部位持续疼痛不消退。",
-      number: { text: "美国国家癌症研究所（NCI）的乳腺癌风险评估工具（基于 Gail 模型）可以估算5年和终生风险。该工具为英文，基于美国人群数据，且不适用于 BRCA 突变携带者、既往乳腺癌/DCIS/LCIS 患者或年轻时接受过胸部放疗的人。", link: "打开 NCI 风险评估工具（英文）", href: "https://bcrisktool.cancer.gov/" },
+      number: { text: "我们的乳腺癌风险计算器采用 Gail 模型（美国国家癌症研究所乳腺癌风险评估工具所用的方法），可以估算5年和终生风险。该模型基于美国人群数据，可能高估中国女性的风险，且不适用于 BRCA 突变携带者、既往乳腺癌/DCIS/LCIS 患者或年轻时接受过胸部放疗的人。", link: "打开风险计算器", href: "../risk-calculator/" },
       about: "本自测仅用于健康教育，不是诊断，也不能代替医生的建议。内容改编自美国国家癌症研究所（NCI）、美国癌症协会（ACS）、美国预防服务工作组（USPSTF）和美国国家综合癌症网络（NCCN）常用的风险因素与转诊标准。您的回答只保存在本设备上，不会被保存或发送。"
     }
   };
