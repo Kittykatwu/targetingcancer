@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://targetingcancer.org/sitemap.xml
+Sitemap: https://targeting-cancer.org/sitemap.xml

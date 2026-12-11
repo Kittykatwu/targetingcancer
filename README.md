@@ -1,9 +1,9 @@
-# Archery Rx — targetingcancer.org
+# Archery Rx — targeting-cancer.org
 
 The website for **Archery Rx**, an archery program for breast cancer survivors. It is plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages.
 
 - Preview (until the domain is switched): https://katherinewu.com/targetingcancer/
-- Final address: https://targetingcancer.org/
+- Final address: https://targeting-cancer.org/
 
 ## Pages
 
@@ -25,7 +25,7 @@ The website for **Archery Rx**, an archery program for breast cancer survivors. 
 
 - **Text:** open the page's `index.html`, change the words, commit and push. GitHub Pages republishes in about a minute.
 - **Header and footer:** these are copied into every page. If you change the menu or the footer, make the same change in all 11 HTML files (search and replace across the folder works well).
-- **Links:** always use relative links (`../press/`, not `/press/`). The site has to work both under `katherinewu.com/targetingcancer/` and at the root of `targetingcancer.org`.
+- **Links:** always use relative links (`../press/`, not `/press/`). The site has to work both under `katherinewu.com/targetingcancer/` and at the root of `targeting-cancer.org`.
 - **Styles:** everything is in `assets/css/site.css`. Colors are variables at the top, with a dark-mode set below them.
 - **Risk calculator (Gail model):** `risk-calculator/` and `zh/risk-calculator/`. The math is in `assets/js/gail.js`, a port of NCI's published algorithm (the BCRA R package, v2.1.2), with rates and coefficients copied unchanged. Wording for both languages is in `assets/js/gail-i18n.js` and the page logic in `assets/js/gail-app.js`. Don't edit the numbers in `gail.js`. `gail.js` is licensed GPL-2.0-or-later because it follows the GPL-licensed BCRA code.
 - **Risk checklist:** the questions and all wording live in `assets/js/risk-i18n.js` (English and Chinese side by side). The scoring rules are in `assets/js/risk.js` (`compute()`). Answers never leave the visitor's device.
@@ -51,21 +51,23 @@ The other spam protections are built in:
 
 Check the Web3Forms free-plan monthly limit in the dashboard.
 
-## Switching targetingcancer.org to GitHub Pages
+## Switching targeting-cancer.org to GitHub Pages
 
-The domain is registered with Webcentral (formerly Netregistry) and is paid through 21 August 2027. Its DNS is being moved to Cloudflare. As of December 2026 the registry still lists the old nameservers (`ns*.hosting.butterfly.com.au`), which no longer answer, so the domain shows nothing until the switch is finished.
+The domain is registered with Cloudflare (renews 2 April 2027; keep auto-renew on) and its DNS is on Cloudflare. As of December 2026 it still serves the old HTML5 UP site through Cloudflare.
 
-1. In Cloudflare, open targetingcancer.org → **DNS → Records**. Delete any other A, AAAA or CNAME records for `@` or `www`, then add the records below. Set every one to **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate.
+1. In Cloudflare, open targeting-cancer.org → **DNS → Records**. Delete the existing A, AAAA or CNAME records for `targeting-cancer.org` and `www` (the ones pointing at the old site). If a record can't be edited, it belongs to a Cloudflare Tunnel, Worker or Pages project: remove the hostname there first.
+2. Add these records, each set to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate:
    - `A` `@` → `185.199.108.153`
    - `A` `@` → `185.199.109.153`
    - `A` `@` → `185.199.110.153`
    - `A` `@` → `185.199.111.153`
    - `CNAME` `www` → `kittykatwu.github.io`
    - Optional IPv6: `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-2. Whoever holds the Webcentral login replaces the three butterfly nameservers with the two `*.ns.cloudflare.com` nameservers shown on the domain's Cloudflare **Overview** page. There is no DNSSEC on the domain, so nothing needs to be turned off first.
-3. Wait until `dig targetingcancer.org +short` shows the GitHub addresses.
-4. **Only then** add a file named `CNAME` containing `targetingcancer.org` to this repo. In GitHub, go to Settings → Pages, set the custom domain, and tick **Enforce HTTPS** once the certificate is ready. Adding `CNAME` earlier would send the preview to the old, dead host.
-5. Recommended: verify the domain under your GitHub account settings (Pages → Verified domains), so no one else can claim it.
+3. Check that `dig targeting-cancer.org +short` shows the GitHub addresses.
+4. Add a file named `CNAME` containing `targeting-cancer.org` to this repo. In GitHub, go to Settings → Pages, set the custom domain, and tick **Enforce HTTPS** once the certificate is ready (usually within an hour). Until then `https://` shows a certificate warning. Don't add `CNAME` before the DNS change, or the preview will redirect to the old site.
+5. Recommended: verify the domain under your GitHub account settings (Pages → Verified domains) by adding the TXT record GitHub gives you in Cloudflare, so no one else can claim it.
+
+Note: `targetingcancer.org` (no hyphen) is a different domain, registered by someone else.
 
 ## Before coaches train on the protocol
 
