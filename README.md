@@ -2,8 +2,7 @@
 
 The website for **Archery Rx**, an archery program for breast cancer survivors. It is plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages.
 
-- Preview (until the domain is switched): https://katherinewu.com/targetingcancer/
-- Final address: https://targeting-cancer.org/
+- Live at https://targeting-cancer.org/ (since 11 December 2026). The old preview address, katherinewu.com/targetingcancer/, redirects there.
 
 ## Pages
 
@@ -51,21 +50,18 @@ The other spam protections are built in:
 
 Check the Web3Forms free-plan monthly limit in the dashboard.
 
-## Switching targeting-cancer.org to GitHub Pages
+## Domain (targeting-cancer.org)
 
-The domain is registered with Cloudflare (renews 2 April 2027; keep auto-renew on) and its DNS is on Cloudflare. As of December 2026 it still serves the old HTML5 UP site through Cloudflare.
+The domain is registered with Cloudflare (renews 2 April 2027; keep auto-renew on), and its DNS is on Cloudflare. Since 11 December 2026 it points at GitHub Pages. The `CNAME` file in this repo and the custom-domain setting under Settings → Pages keep it connected. GitHub issues and renews the HTTPS certificate itself.
 
-1. In Cloudflare, open targeting-cancer.org → **DNS → Records**. Delete the existing A, AAAA or CNAME records for `targeting-cancer.org` and `www` (the ones pointing at the old site). If a record can't be edited, it belongs to a Cloudflare Tunnel, Worker or Pages project: remove the hostname there first.
-2. Add these records, each set to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate:
-   - `A` `@` → `185.199.108.153`
-   - `A` `@` → `185.199.109.153`
-   - `A` `@` → `185.199.110.153`
-   - `A` `@` → `185.199.111.153`
-   - `CNAME` `www` → `kittykatwu.github.io`
-   - Optional IPv6: `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-3. Check that `dig targeting-cancer.org +short` shows the GitHub addresses.
-4. Add a file named `CNAME` containing `targeting-cancer.org` to this repo. In GitHub, go to Settings → Pages, set the custom domain, and tick **Enforce HTTPS** once the certificate is ready (usually within an hour). Until then `https://` shows a certificate warning. Don't add `CNAME` before the DNS change, or the preview will redirect to the old site.
-5. Recommended: verify the domain under your GitHub account settings (Pages → Verified domains) by adding the TXT record GitHub gives you in Cloudflare, so no one else can claim it.
+Records in Cloudflare (all **DNS only**, grey cloud):
+- `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `AAAA` `@` → `2606:50c0:8000::153` … `2606:50c0:8003::153`
+- `CNAME` `www` → `kittykatwu.github.io` (GitHub redirects www to the main address)
+
+**Don't turn the orange cloud (Cloudflare proxy) on.** With Cloudflare's default SSL setting, that causes an endless redirect loop, and it stops GitHub from renewing the certificate. Don't delete the `CNAME` file either.
+
+Recommended: verify the domain under your GitHub account settings (Pages → Verified domains) by adding the TXT record GitHub gives you in Cloudflare, so no one else can claim it.
 
 Note: `targetingcancer.org` (no hyphen) is a different domain, registered by someone else.
 
