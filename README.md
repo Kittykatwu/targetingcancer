@@ -53,14 +53,16 @@ Check the Web3Forms free-plan monthly limit in the dashboard.
 
 ## Switching targetingcancer.org to GitHub Pages
 
-The domain is registered with Webcentral (formerly Netregistry) and is paid through 21 August 2027. Its nameservers are set to `ns*.hosting.butterfly.com.au`, but as of December 2026 those servers no longer answer for the domain, which is why it shows nothing. Whoever controls the Webcentral account needs to:
+The domain is registered with Webcentral (formerly Netregistry) and is paid through 21 August 2027. Its DNS is being moved to Cloudflare. As of December 2026 the registry still lists the old nameservers (`ns*.hosting.butterfly.com.au`), which no longer answer, so the domain shows nothing until the switch is finished.
 
-1. Switch the domain to Webcentral's own DNS (or another DNS host), then create these four **A** records for the apex (`@`):
-   - `185.199.108.153`
-   - `185.199.109.153`
-   - `185.199.110.153`
-   - `185.199.111.153`
-2. Set **www** as a **CNAME** to `kittykatwu.github.io`.
+1. In Cloudflare, open targetingcancer.org → **DNS → Records**. Delete any other A, AAAA or CNAME records for `@` or `www`, then add the records below. Set every one to **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate.
+   - `A` `@` → `185.199.108.153`
+   - `A` `@` → `185.199.109.153`
+   - `A` `@` → `185.199.110.153`
+   - `A` `@` → `185.199.111.153`
+   - `CNAME` `www` → `kittykatwu.github.io`
+   - Optional IPv6: `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+2. Whoever holds the Webcentral login replaces the three butterfly nameservers with the two `*.ns.cloudflare.com` nameservers shown on the domain's Cloudflare **Overview** page. There is no DNSSEC on the domain, so nothing needs to be turned off first.
 3. Wait until `dig targetingcancer.org +short` shows the GitHub addresses.
 4. **Only then** add a file named `CNAME` containing `targetingcancer.org` to this repo. In GitHub, go to Settings → Pages, set the custom domain, and tick **Enforce HTTPS** once the certificate is ready. Adding `CNAME` earlier would send the preview to the old, dead host.
 5. Recommended: verify the domain under your GitHub account settings (Pages → Verified domains), so no one else can claim it.
